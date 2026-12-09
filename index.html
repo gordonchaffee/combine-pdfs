@@ -64,7 +64,7 @@ button,input{font:inherit;color:inherit}
     <span class="big">Drop PDFs or photos here</span>
     <span class="hint">Photos of paper pages become PDF pages you can place anywhere, even in the middle of another PDF.</span>
     <div class="picks">
-      <label class="pick"><span id="pickTxt">Choose files</span><input type="file" id="pick" accept="application/pdf,.pdf,image/*" multiple></label>
+      <label class="pick"><span id="pickTxt">Add PDFs or photos</span><input type="file" id="pick" accept="application/pdf,.pdf,image/*" multiple></label>
       <label class="pick alt" id="camBtn" hidden><span>Take a photo</span><input type="file" id="cam" accept="image/*" capture="environment"></label>
     </div>
   </div>
@@ -334,7 +334,7 @@ function render(focus){
   $('#sizeSeg').hidden=!pages.some(p=>srcs.get(p.sid).kind==='img');
   for(const b of document.querySelectorAll('#sizeSeg button'))b.setAttribute('aria-pressed',b.dataset.size===sizeMode);
   drop.classList.toggle('small',srcs.size>0);
-  $('#pickTxt').textContent=srcs.size?'Add more':'Choose files';
+  $('#pickTxt').textContent=srcs.size?'Add more':'Add PDFs or photos';
   if(io)io.disconnect();
   if(pjs&&'IntersectionObserver' in window){
     io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);want(e.target.dataset.k)}},{rootMargin:'400px'});
