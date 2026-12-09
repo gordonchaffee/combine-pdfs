@@ -180,7 +180,7 @@ const say=(t,bad)=>{statusEl.textContent=t;statusEl.classList.toggle('bad',!!bad
 const pjs=window.pdfjsLib||null;
 if(pjs)pjs.GlobalWorkerOptions.workerSrc=new URL('pdf.worker.min.js',location.href).href;
 try{const n=localStorage.getItem('pdfmerge.name');if(n)out.value=n;const m=localStorage.getItem('pdfmerge.size');if(m)sizeMode=m}catch(e){}
-if(window.matchMedia&&matchMedia('(pointer:coarse)').matches)$('#camBtn').hidden=false;
+if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))$('#camBtn').hidden=false;
 
 if(!window.PDFLib)say('The PDF engine did not load. Make sure pdf-lib.min.js is next to this page, then reload.',true);
 
